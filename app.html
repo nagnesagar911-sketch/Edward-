@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#0b1e3a">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<title>EDWARD — जन-सेवा App (Prototype)</title>
+<style>
+  *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+  :root{
+    --navy:#0b1e3a;--navy2:#12294d;--saffron:#f59e0b;--saffron2:#fbbf24;
+    --green:#16a34a;--red:#dc2626;--bg:#f4f6fb;--card:#ffffff;
+    --text:#14213d;--muted:#5b6b8c;--radius:18px;
+  }
+  body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans Devanagari",sans-serif;
+    background:var(--bg);color:var(--text);max-width:520px;margin:0 auto;
+    padding-bottom:calc(84px + env(safe-area-inset-bottom));}
+  header{background:linear-gradient(160deg,var(--navy),var(--navy2));color:#fff;
+    padding:calc(18px + env(safe-area-inset-top)) 20px 22px;border-radius:0 0 26px 26px;
+    position:sticky;top:0;z-index:10;box-shadow:0 6px 20px rgba(11,30,58,.35)}
+  header .brand{font-size:34px;font-weight:900;letter-spacing:3px}
+  header .brand span{color:var(--saffron2)}
+  header .tag{font-size:18px;font-weight:700;margin-top:4px}
+  header .sub{font-size:13px;opacity:.85;margin-top:2px}
+  .proto{display:inline-block;background:var(--saffron);color:#1a1200;font-weight:800;
+    font-size:12px;padding:3px 10px;border-radius:999px;margin-top:10px}
+  main{padding:18px 16px 8px}
+  .screen{display:none;animation:fade .25s ease}
+  .screen.active{display:block}
+  @keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+  h2{font-size:26px;margin:6px 2px 4px}
+  .lead{color:var(--muted);font-size:16px;margin:0 2px 16px;line-height:1.5}
+  .grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  .module{background:var(--card);border:none;border-radius:var(--radius);padding:20px 14px;
+    text-align:left;cursor:pointer;box-shadow:0 3px 12px rgba(20,33,61,.08);font:inherit;color:inherit}
+  .module:active{transform:scale(.98)}
+  .module .icon{font-size:42px;line-height:1}
+  .module .name{font-size:19px;font-weight:800;margin-top:10px}
+  .module .desc{font-size:14px;color:var(--muted);margin-top:3px;line-height:1.45}
+  .module.wide{grid-column:1/-1;display:flex;gap:16px;align-items:center}
+  .module.wide .icon{font-size:48px}
+  .card{background:var(--card);border-radius:var(--radius);padding:18px;margin-bottom:14px;
+    box-shadow:0 3px 12px rgba(20,33,61,.08)}
+  .card h3{font-size:20px;margin-bottom:6px}
+  .card p{font-size:16px;line-height:1.6;color:#2c3a5c}
+  .steps{display:flex;flex-direction:column;gap:12px;margin:14px 0}
+  .step{display:flex;gap:14px;align-items:flex-start;background:var(--card);
+    border-radius:var(--radius);padding:16px;box-shadow:0 3px 12px rgba(20,33,61,.08)}
+  .num{flex:0 0 44px;height:44px;border-radius:50%;background:var(--navy);color:#fff;
+    font-size:22px;font-weight:900;display:flex;align-items:center;justify-content:center}
+  .num.saffron{background:var(--saffron);color:#1a1200}
+  .step .t{font-size:19px;font-weight:800}
+  .step .d{font-size:15px;color:var(--muted);line-height:1.55;margin-top:2px}
+  .bigbtn{display:block;text-align:center;text-decoration:none;font-weight:900;
+    font-size:22px;padding:18px;border-radius:var(--radius);margin:12px 0;color:#fff}
+  .bigbtn.red{background:var(--red)}
+  .bigbtn.green{background:var(--green)}
+  .bigbtn.navy{background:var(--navy)}
+  .bigbtn small{display:block;font-size:14px;font-weight:600;opacity:.92;margin-top:2px}
+  .warn{background:#fef2f2;border:2px solid #fecaca;border-radius:var(--radius);
+    padding:16px;margin:14px 0;font-size:17px;line-height:1.6}
+  .warn b{color:var(--red)}
+  .note{background:#fffbeb;border:2px solid #fde68a;border-radius:var(--radius);
+    padding:16px;margin:14px 0;font-size:16px;line-height:1.6}
+  .trio{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;margin:14px 0}
+  .trio div{background:var(--navy);color:#fff;border-radius:var(--radius);
+    padding:16px 6px;text-align:center}
+  .trio .i{font-size:34px}
+  .trio .w{font-size:18px;font-weight:900;margin-top:6px}
+  .trio .m{font-size:12px;opacity:.85}
+  .art{display:flex;gap:16px;align-items:flex-start}
+  .art .no{flex:0 0 64px;height:64px;border-radius:16px;background:linear-gradient(150deg,var(--saffron),var(--saffron2));
+    color:#1a1200;font-weight:900;font-size:15px;display:flex;flex-direction:column;
+    align-items:center;justify-content:center;line-height:1.1}
+  .art .no b{font-size:26px}
+  footer{padding:22px 20px 10px;text-align:center;color:var(--muted);font-size:13px;line-height:1.7}
+  footer b{color:var(--text);letter-spacing:1px}
+  nav{position:fixed;left:50%;transform:translateX(-50%);bottom:0;width:100%;max-width:520px;
+    background:var(--navy);display:flex;padding:8px 4px calc(8px + env(safe-area-inset-bottom));
+    z-index:20;box-shadow:0 -4px 18px rgba(11,30,58,.35)}
+  nav button{flex:1;background:none;border:none;color:#aebadb;font:inherit;cursor:pointer;
+    padding:6px 0 2px;border-radius:12px}
+  nav button .i{font-size:24px;display:block;line-height:1.15}
+  nav button .l{font-size:11px;font-weight:700}
+  nav button.on{color:var(--saffron2);background:rgba(255,255,255,.08)}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="brand">EDWARD<span>.</span></div>
+  <div class="tag">सरकारी सेवा नहीं, असली जन-सेवा 🇮🇳</div>
+  <div class="sub">From Constitution Rights to Citizens Empowerment · Technology with a Human Touch</div>
+  <span class="proto">PROTOTYPE — पहला रूप, pilot तैयारी में है</span>
+</header>
+
+<main>
+
+<!-- ============ HOME ============ -->
+<section class="screen active" id="home">
+  <h2>नमस्ते 🙏</h2>
+  <p class="lead">आपको क्या चाहिए? बड़े बटन पर tap करो — पढ़ना ज़रूरी नहीं, तस्वीर देखकर चुनो।</p>
+  <div class="grid">
+    <button class="module wide" onclick="go('shield')">
+      <div class="icon">🛡️</div>
+      <div><div class="name">Digital Shield</div>
+      <div class="desc">पैसे गए? धोखा हुआ? — थांबा, तपासा, तक्रार करा</div></div>
+    </button>
+    <button class="module" onclick="go('vidhi')">
+      <div class="icon">⚖️</div>
+      <div class="name">Desh Vidhi Sahayak</div>
+      <div class="desc">RTI, FIR और आपके अधिकार — आसान कदमों में</div>
+    </button>
+    <button class="module" onclick="go('study')">
+      <div class="icon">📚</div>
+      <div class="name">StudyBuddy</div>
+      <div class="desc">Class 10–11 पढ़ाई, भाषा और career की राह</div>
+    </button>
+    <button class="module" onclick="go('constitution')">
+      <div class="icon">📜</div>
+      <div class="name">Digital Constitution</div>
+      <div class="desc">संविधान आपके लिए — अनुच्छेद 14, 19, 21</div>
+    </button>
+    <button class="module" onclick="go('kaam')">
+      <div class="icon">💼</div>
+      <div class="name">काम / कमाई का रास्ता</div>
+      <div class="desc">Skill सीखो, सही काम और योजनाओं की जानकारी</div>
+    </button>
+  </div>
+  <div class="note">🤝 <b>Edward किसी पार्टी के लिए नहीं — नागरिक के लिए है।</b><br>
+  यह prototype है: अभी कोई live app, users या results का दावा नहीं। Pilot की तैयारी Katraj × Mangdewadi से शुरू हो रही है।</div>
+</section>
+
+<!-- ============ DIGITAL SHIELD ============ -->
+<section class="screen" id="shield">
+  <h2>🛡️ Digital Shield</h2>
+  <p class="lead">धोखा हो तो घबराओ मत। तीन शब्द याद रखो:</p>
+  <div class="trio">
+    <div><div class="i">✋</div><div class="w">थांबा</div><div class="m">रुको · Pause</div></div>
+    <div><div class="i">🔍</div><div class="w">तपासा</div><div class="m">जाँचो · Verify</div></div>
+    <div><div class="i">📣</div><div class="w">तक्रार करा</div><div class="m">शिकायत · Report</div></div>
+  </div>
+
+  <h2 style="font-size:22px">💸 पैसे चले गए?</h2>
+  <div class="steps">
+    <div class="step"><div class="num">1</div><div>
+      <div class="t">1930 पर call करो</div>
+      <div class="d">Cyber fraud की सरकारी helpline. तुरंत call करना सबसे पहला कदम है।</div></div></div>
+    <div class="step"><div class="num">2</div><div>
+      <div class="t">अपने bank को बताओ</div>
+      <div class="d">Card / UPI बंद करवाओ और शिकायत का number लिखकर रखो।</div></div></div>
+    <div class="step"><div class="num">3</div><div>
+      <div class="t">cybercrime.gov.in पर शिकायत</div>
+      <div class="d">सरकारी portal पर online शिकायत दर्ज करो, number संभालकर रखो।</div></div></div>
+  </div>
+  <a class="bigbtn red" href="tel:1930">📞 1930 — अभी call करो<small>पैसे गए हों तो पहला कदम</small></a>
+  <a class="bigbtn navy" href="https://cybercrime.gov.in" target="_blank" rel="noopener">🌐 cybercrime.gov.in<small>सरकारी शिकायत portal</small></a>
+
+  <h2 style="font-size:22px;margin-top:22px">📩 शक वाला call / message आया?</h2>
+  <p class="lead">पैसे नहीं गए, सिर्फ़ शक है — तो Sanchar Saathi <b>Chakshu</b> पर बताओ।</p>
+  <a class="bigbtn green" href="https://sancharsaathi.gov.in/sfc/" target="_blank" rel="noopener">✅ Chakshu — शक बताओ<small>sancharsaathi.gov.in</small></a>
+
+  <div class="warn">🚫 <b>OTP, UPI PIN, card PIN, CVV, password — किसी को कभी मत दो।</b><br>
+  UPI PIN डालने से पैसे <b>जाते</b> हैं, आते नहीं।</div>
+  <div class="warn">👮 <b>"Digital arrest" झूठ है।</b> Police, CBI या सरकार phone/video पर पैसे नहीं माँगती और घर बैठे arrest नहीं करती। ऐसा call आए तो काट दो।</div>
+
+  <a class="bigbtn red" href="tel:112">🚨 112 — जान का खतरा हो तो<small>Emergency number</small></a>
+  <div class="note">ℹ️ Edward पैसे वापसी का वादा नहीं करता। ऊपर के रास्ते सरकारी हैं — इस्तेमाल से पहले official source पर जाँच लें।</div>
+</section>
+
+<!-- ============ DESH VIDHI ============ -->
+<section class="screen" id="vidhi">
+  <h2>⚖️ Desh Vidhi Sahayak</h2>
+  <p class="lead">आपके अधिकार और सरकारी काम के आसान कदम।</p>
+
+  <div class="card"><h3>📄 RTI — जानकारी माँगना आपका हक़ है</h3>
+    <div class="steps">
+      <div class="step"><div class="num saffron">1</div><div><div class="t">क्या जानना है, साफ़ लिखो</div>
+        <div class="d">एक सवाल, एक कार्यालय। जितना साफ़ सवाल, उतना साफ़ जवाब।</div></div></div>
+      <div class="step"><div class="num saffron">2</div><div><div class="t">सही कार्यालय चुनो</div>
+        <div class="d">जिस विभाग का काम है, RTI उसी को जाती है।</div></div></div>
+      <div class="step"><div class="num saffron">3</div><div><div class="t">आवेदन भेजो, रसीद संभालो</div>
+        <div class="d">तारीख़ और number लिखकर रखो — यही आपका प्रमाण है।</div></div></div>
+      <div class="step"><div class="num saffron">4</div><div><div class="t">जवाब का इंतज़ार, फिर अपील</div>
+        <div class="d">जवाब न मिले या अधूरा मिले तो अपील का रास्ता भी है।</div></div></div>
+    </div></div>
+
+  <div class="card"><h3>🚓 FIR — पुलिस शिकायत</h3>
+    <p>अपराध हुआ हो तो नज़दीकी police station में शिकायत दर्ज कराना आपका अधिकार है।
+    शिकायत की copy माँगना भी आपका हक़ है। जान का खतरा हो तो पहले <b>112</b>।</p></div>
+
+  <div class="card"><h3>🏛️ सरकारी शिकायत</h3>
+    <p>पानी, बिजली, सड़क जैसी समस्या हो: <b>1 फ़ोटो लो · 2 कार्यालय जाओ · 3 नंबर संभालो।</b>
+    शिकायत का number ही आपकी ताक़त है — उसी से आगे पूछ सकते हो।</p></div>
+
+  <div class="note">ℹ️ यह सामान्य जानकारी है, किसी व्यक्ति के मामले पर कानूनी सलाह नहीं।
+  अपने मामले के लिए वकील या सरकारी legal aid सेवा से सलाह लें।</div>
+</section>
+
+<!-- ============ STUDYBUDDY ============ -->
+<section class="screen" id="study">
+  <h2>📚 StudyBuddy</h2>
+  <p class="lead">पढ़ाई में साथ — डर नहीं, समझ।</p>
+  <div class="grid">
+    <div class="module"><div class="icon">🧮</div>
+      <div class="name">गणित (Maths)</div>
+      <div class="desc">Class 10–11 के सवाल कदम-दर-कदम, आसान भाषा में</div></div>
+    <div class="module"><div class="icon">🗣️</div>
+      <div class="name">भाषा</div>
+      <div class="desc">Marathi, Hindi, English — बोलना और लिखना सीखो</div></div>
+    <div class="module"><div class="icon">🧭</div>
+      <div class="name">Career की राह</div>
+      <div class="desc">10वीं/12वीं के बाद क्या? विकल्प समझो, फिर चुनो</div></div>
+    <div class="module"><div class="icon">🤖</div>
+      <div class="name">AI समझो</div>
+      <div class="desc">AI क्या है, कैसे काम करता है, धोखे से कैसे बचें</div></div>
+  </div>
+  <div class="note">🎓 Edward teacher की जगह नहीं लेता — पढ़ाई समझने में साथ देता है।
+  बच्चों की जानकारी की सुरक्षा सबसे पहले है।</div>
+</section>
+
+<!-- ============ CONSTITUTION ============ -->
+<section class="screen" id="constitution">
+  <h2>📜 Digital Constitution</h2>
+  <p class="lead">संविधान सिर्फ़ किताब नहीं — आपकी रोज़ की सुरक्षा है। तीन सबसे बड़े अनुच्छेद:</p>
+
+  <div class="card art"><div class="no">अनुच्छेद<b>14</b></div><div>
+    <h3>सब बराबर</h3>
+    <p>कानून के सामने हर नागरिक बराबर है — अमीर हो या ग़रीब, बड़ा हो या छोटा।</p></div></div>
+
+  <div class="card art"><div class="no">अनुच्छेद<b>19</b></div><div>
+    <h3>बोलने की आज़ादी</h3>
+    <p>आपको अपनी बात कहने, इकट्ठा होने और काम चुनने की आज़ादी है — ज़िम्मेदारी के साथ।</p></div></div>
+
+  <div class="card art"><div class="no">अनुच्छेद<b>21</b></div><div>
+    <h3>जीवन और गरिमा</h3>
+    <p>हर इंसान को इज़्ज़त के साथ जीने का अधिकार है। आपकी जान और गरिमा सबसे ऊपर है।</p></div></div>
+
+  <div class="note">🙏 Dr. B. R. Ambedkar और संविधान निर्माताओं को धन्यवाद —
+  Edward इसी संविधान के दायरे में, नागरिक के साथ खड़ा है।</div>
+</section>
+
+<!-- ============ KAAM / KAMAI ============ -->
+<section class="screen" id="kaam">
+  <h2>💼 काम / कमाई का रास्ता</h2>
+  <p class="lead"><b>Edward कमाई का वादा नहीं करता — कमाई का रास्ता दिखाता है।</b>
+  रास्ता असली है, वादा झूठा होता है।</p>
+
+  <div class="card"><h3>🛠️ Skill सीखो</h3>
+    <p>Phone चलाना, computer की बुनियाद, सिलाई, बिजली का काम — जो skill सीखोगे,
+    वही आपकी असली कमाई बनेगी। सीखने के सही और मुफ़्त/सस्ते रास्ते यहाँ मिलेंगे।</p></div>
+
+  <div class="card"><h3>🔎 सही काम की जानकारी</h3>
+    <p>काम और नौकरी की जानकारी जाँचकर दी जाएगी — कौन दे रहा है, कहाँ है,
+    क्या शर्तें हैं। बिना जाँची जानकारी Edward नहीं देगा।</p></div>
+
+  <div class="card"><h3>🏛️ सरकारी योजनाएँ</h3>
+    <p>आपके लिए कौन-सी योजना है, कौन ले सकता है, कहाँ आवेदन करना है —
+    आसान भाषा में, कदम-दर-कदम।</p></div>
+
+  <div class="warn">🚫 <b>नौकरी के नाम पर पैसे माँगे जाएँ तो वह धोखा है।</b><br>
+  "पहले पैसे दो, फिर नौकरी/कमाई" — ऐसा कहने वाला fraud है। पैसे मत दो,
+  Digital Shield में जाकर शिकायत का रास्ता देखो।</div>
+
+  <div class="note">ℹ️ Edward कोई investment सलाह नहीं देता और किसी योजना में
+  पैसे लगाने को नहीं कहता। कमाई मेहनत और skill से होती है।</div>
+</section>
+
+</main>
+
+<footer>
+  <b>RESEARCH. VERIFY. INFORM.</b><br>
+  THE FUTURE BELONGS TO EVERYONE<br>
+  Founder: Sagar Nagne · Pune, India<br>
+  Edward सरकारी सेवा नहीं है — यह जन-सेवा का prototype है।
+</footer>
+
+<nav>
+  <button class="on" data-s="home" onclick="go('home')"><span class="i">🏠</span><span class="l">Home</span></button>
+  <button data-s="shield" onclick="go('shield')"><span class="i">🛡️</span><span class="l">Shield</span></button>
+  <button data-s="vidhi" onclick="go('vidhi')"><span class="i">⚖️</span><span class="l">अधिकार</span></button>
+  <button data-s="study" onclick="go('study')"><span class="i">📚</span><span class="l">पढ़ाई</span></button>
+  <button data-s="constitution" onclick="go('constitution')"><span class="i">📜</span><span class="l">संविधान</span></button>
+  <button data-s="kaam" onclick="go('kaam')"><span class="i">💼</span><span class="l">काम</span></button>
+</nav>
+
+<script>
+function go(id){
+  document.querySelectorAll('.screen').forEach(function(s){s.classList.toggle('active',s.id===id)});
+  document.querySelectorAll('nav button').forEach(function(b){b.classList.toggle('on',b.dataset.s===id)});
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+</script>
+</body>
+</html>
